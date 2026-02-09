@@ -1,0 +1,58 @@
+
+> birthday-app@0.0.0 lint
+> eslint .
+
+
+C:\Users\Yuvraj\Desktop\SURPRISE\src\components\BirthdayLock.jsx
+  10:12  error  'secretClicks' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+  18:24  error  Error: Cannot access variable before it is declared
+
+`triggerConfetti` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  16 |         if (now.isAfter(unlockDate) || now.isSame(unlockDate, 'day')) {
+  17 |             setIsUnlocked(true);
+> 18 |             setTimeout(triggerConfetti, 500);
+     |                        ^^^^^^^^^^^^^^^ `triggerConfetti` accessed before it is declared
+  19 |         }
+  20 |     }, []);
+  21 |
+
+  20 |     }, []);
+  21 |
+> 22 |     const triggerConfetti = () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 23 |         confetti({
+     | ^^^^^^^^^^^^^^^^^^
+> 24 |             particleCount: 150,
+     | ^^^^^^^^^^^^^^^^^^
+> 25 |             spread: 80,
+     | ^^^^^^^^^^^^^^^^^^
+> 26 |             origin: { y: 0.6 },
+     | ^^^^^^^^^^^^^^^^^^
+> 27 |             colors: ['#FFD1DC', '#C1E1C1', '#B0C4DE']
+     | ^^^^^^^^^^^^^^^^^^
+> 28 |         });
+     | ^^^^^^^^^^^^^^^^^^
+> 29 |     };
+     | ^^^^^^^ `triggerConfetti` is declared here
+  30 |
+  31 |     const handleSecret = () => {
+  32 |         setSecretClicks(prev => {  react-hooks/immutability
+
+C:\Users\Yuvraj\Desktop\SURPRISE\src\components\Landing.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\Yuvraj\Desktop\SURPRISE\src\components\MusicPlayer.jsx
+  10:11  error  'togglePlay' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\Yuvraj\Desktop\SURPRISE\src\components\PromisePage.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\Yuvraj\Desktop\SURPRISE\src\components\Timeline.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\Yuvraj\Desktop\SURPRISE\src\pages\Home.jsx
+  2:27  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+✖ 7 problems (7 errors, 0 warnings)
+
